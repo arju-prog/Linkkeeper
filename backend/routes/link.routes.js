@@ -31,9 +31,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-
-// 2. POST (Create) a new link
-//    Example: POST /api/links
 router.post('/', async (req, res) => {
   const { url, title, description, tags } = req.body;
 
@@ -57,14 +54,12 @@ router.post('/', async (req, res) => {
 });
 
 
-// 3. PATCH (Update) a link by its ID
-//    Example: PATCH /api/links/6328a4d7f1e4a3b7a8c3d4e5
 router.patch('/:id', async (req, res) => {
   try {
     const updatedLink = await Link.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true } // This option returns the updated document
+      { new: true } 
     );
     if (!updatedLink) return res.status(404).json({ message: 'Link not found' });
     res.json(updatedLink);
@@ -74,8 +69,6 @@ router.patch('/:id', async (req, res) => {
 });
 
 
-// 4. DELETE a link by its ID
-//    Example: DELETE /api/links/6328a4d7f1e4a3b7a8c3d4e5
 router.delete('/:id', async (req, res) => {
   try {
     const link = await Link.findByIdAndDelete(req.params.id);
